@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#f8f9f6" />
+    <title>Pocket · Codex</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div id="frame">
+      <header>
+        <div class="brand">
+          <div class="mark">
+            <svg viewBox="0 0 32 32">
+              <path d="M5 7Q5 4 9 4H23Q27 4 27 8V20Q27 24 23 24H15L8 29V24Q5 24 5 20Z" />
+              <path d="m11 10 4 4-4 4m6 0h4" />
+            </svg>
+          </div>
+          <div>
+            <strong>Pocket</strong>
+            <div id="status" class="small">Đang kết nối…</div>
+          </div>
+        </div>
+        <div id="buttons" hidden>
+          <button id="devices" hidden>Thiết bị</button
+          ><button id="new">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>Chat mới
+          </button>
+        </div>
+      </header>
+      <form id="pair" hidden>
+        <h1>Ghép nối với máy tính</h1>
+        <p>Nhập mã 10 chữ số trên trang Pocket của máy tính.</p>
+        <input
+          id="pin"
+          type="text"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          aria-label="Mã ghép nối"
+          maxlength="10"
+          pattern="[0-9]{10}"
+          required
+        /><button class="primary">Kết nối</button>
+        <p id="pairError" role="alert"></p>
+      </form>
+      <main hidden id="main">
+        <div id="chat">
+          <button id="choose" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" /></svg><b>Chọn chat</b
+            ><span id="current">Chat mới</span
+            ><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+          <dialog id="picker" aria-labelledby="pickTitle">
+            <div class="pickerTop">
+              <h2 id="pickTitle">Cuộc trò chuyện</h2>
+              <button id="closePicker" aria-label="Đóng danh sách">
+                <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
+              </button>
+            </div>
+            <input
+              type="search"
+              id="filter"
+              aria-label="Tìm cuộc trò chuyện"
+              placeholder="Tìm theo tên chat hoặc thư mục…"
+            />
+            <p id="pickError" role="alert"></p>
+            <div id="results"></div>
+          </dialog>
+          <div id="stream">
+            <div id="welcome">
+              <h1>Hôm nay bạn cần gì?</h1>
+              <p>Nhắn cho Codex trên máy tính của bạn.</p>
+            </div>
+            <div id="log" role="log"></div>
+            <div id="thinking" hidden role="status">Codex đang trả lời…</div>
+          </div>
+          <div class="tray">
+            <div id="error" role="alert"></div>
+            <form id="composer">
+              <textarea
+                id="input"
+                aria-label="Tin nhắn"
+                placeholder="Nhắn cho Codex…"
+                maxlength="8000"
+                rows="1"
+              ></textarea
+              ><button id="send" class="primary" aria-label="Gửi">
+                <svg viewBox="0 0 24 24"><path d="M12 19V5m-7 7 7-7 7 7" /></svg>
+              </button>
+            </form>
+            <small class="hint">Codex · Chỉ đọc · Dùng API trên máy tính</small>
+          </div>
+        </div>
+        <aside id="side" hidden>
+          <h2>Điện thoại của bạn</h2>
+          <div id="unpaired">
+            <p>Dùng camera điện thoại quét mã QR khi đang kết nối cùng Wi-Fi.</p>
+            <img id="qr" alt="Mã ghép nối riêng tư" />
+            <section>
+              <small>Hoặc mở địa chỉ này trên điện thoại</small><br /><a id="address"></a
+              ><strong id="digits"></strong><small>Mã dùng một lần · Không chia sẻ</small>
+            </section>
+          </div>
+          <div id="paired" hidden>Đã ghép nối 1 điện thoại</div>
+          <details class="small">
+            <summary>Kiểm tra chứng chỉ HTTPS</summary>
+            <p class="small">
+              Máy tính tự tạo chứng chỉ cho phiên này. Nếu trình duyệt cảnh báo, hãy kiểm tra địa
+              chỉ và đối chiếu dấu vân tay SHA-256 trước khi kết nối.
+            </p>
+            <code id="finger"></code>
+          </details>
+          <button id="revoke">Đổi mã ghép nối</button><button id="stop">Tắt máy chủ Pocket</button>
+        </aside>
+      </main>
+    </div>
+  </body>
+</html>

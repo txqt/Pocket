@@ -1,0 +1,16 @@
+{
+  "name":"codex-pocket-lan",
+  "version":"1.0.0",
+  "private":true,
+  "description":"Continue local Codex conversations from a phone on the same Wi-Fi network.",
+  "engines":{"node":">=24.0.0"},
+  "scripts":{
+    "start":"node src/server.cjs",
+    "test":"node --test",
+    "format":"prettier --write src public test",
+    "check":"prettier --check src public test && node --check src/server.cjs && node --check src/codex.cjs && node --check public/app.js && node --test"
+  },
+  "dependencies":{"qrcode-generator":"2.0.4"},
+  "devDependencies":{"prettier":"3.10.3"},
+  "prettier":{"singleQuote":true,"printWidth":100,"endOfLine":"auto"}
+}
