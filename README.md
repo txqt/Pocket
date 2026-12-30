@@ -65,6 +65,7 @@ Do not expose the port to the Internet or share pairing screenshots. Read [SECUR
 | The phone cannot connect | Check the current QR address, guest network isolation, VPN routing and Windows Firewall. Use the same trusted subnet. |
 | The page asks for a new code | Open the desktop panel. Revoke a previous browser session if needed and scan the new QR code. |
 | Local history fails to open | Open Codex first and verify the database names and schema described in the architecture guide. |
+| Codex still holds a chat open | Even an idle client can hold the writer lock. Close the owning session before retrying, or choose a different chat. Pocket does not force a takeover or queue the message. |
 | The send button is disabled | Wait for the current turn to finish or restore the archived conversation in Codex. |
 
 ## Development

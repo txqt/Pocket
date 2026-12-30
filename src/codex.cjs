@@ -21,6 +21,7 @@ function runTurn({ codex, dir, history, text, row, onThread, onClose }) {
   process.once('exit', stopChild);
   let completed = false,
     stopped = false,
+    writerBusy = false,
     turnId;
   const timer = setTimeout(() => child.cancel(), 240000);
   function send(id, method, params) {
@@ -42,7 +43,10 @@ function runTurn({ codex, dir, history, text, row, onThread, onClose }) {
     } catch {
       return;
     }
-    if (event.error) return child.stdin.end();
+    if (event.error) {
+      writerBusy = event.id === 2 && /already has an active writer/i.test(event.error.message);
+      return child.stdin.end();
+    }
     if (event.method && event.id != null) {
       // Only replies to our own requests may advance the turn.
       child.stdin.write(
@@ -92,7 +96,7 @@ function runTurn({ codex, dir, history, text, row, onThread, onClose }) {
   child.once('close', () => {
     process.off('exit', stopChild);
     clearTimeout(timer);
-    onClose(child.thread, stopped, completed);
+    onClose(child.thread, stopped, completed, writerBusy);
   });
   send(1, 'initialize', {
     clientInfo: { name: 'pocket_local', title: 'Pocket', version: '1.0' },

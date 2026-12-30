@@ -73,7 +73,7 @@ function createHandler({ desktop, mobile, sameWifi, fingerprint, history, dir, c
       onThread(id) {
         thread = id;
       },
-      onClose(id, stopped, completed) {
+      onClose(id, stopped, completed, writerBusy) {
         running = null;
         if (thread !== id) return;
         cursor = undefined;
@@ -84,6 +84,11 @@ function createHandler({ desktop, mobile, sameWifi, fingerprint, history, dir, c
           return;
         }
         if (stopped) add('notice', 'Đã dừng trả lời.');
+        else if (writerBusy)
+          add(
+            'notice',
+            'Chưa gửi. Codex đang giữ quyền ghi cuộc chat này. Hãy đóng phiên đang mở trên máy tính rồi gửi lại, hoặc chọn cuộc chat khác.',
+          );
         else if (!completed)
           add(
             'notice',
